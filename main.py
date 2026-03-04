@@ -1,15 +1,16 @@
-import cv2 as cv
-from termcolor import colored
 import sys
+import asciiTools
 
-imageFile = sys.argv[1]
-size = int(1 / float(sys.argv[2]))
-symbol = sys.argv[3]
+def main():
+    imageFile = sys.argv[1]
+    size = 1
+    symbol = '@'
+    if(len(sys.argv) > 2):
+        size = int(1 / float(sys.argv[2]))
+    if(len(sys.argv) > 3):
+        symbol = sys.argv[3]
 
-img = cv.imread(imageFile)
+    asciiTools.printAscii(imageFile, size, symbol)
 
-for i in range(0, len(img), size):
-    for j in range(0, len(img[i]), size):
-        y = img[i][j]
-        print(colored(symbol * 2, (y[2], y[1], y[0])), end="")
-    print() 
+if __name__ == "__main__":
+    main()
