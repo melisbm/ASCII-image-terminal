@@ -1,20 +1,27 @@
 import cv2 as cv
 from termcolor import colored
 
-def printAscii(imageFile: str, size: int = 1, symbol: str = '@'):
+def build_ascii(image_path: str, size: int = 1, symbol: str = '@'):
     
-    img = cv.imread(imageFile)
+    img = cv.imread(image_path)
     
     if img is None:
-        raise ValueError(f"unable to load image '{imageFile}'")
+        raise ValueError(f"unable to load image '{image_path}'")
+    
+    if size > 1 or size < 0:
+        raise ValueError(f"size must be between 0 and 1: {size}")
+    
+    divider = int(1 / size)
 
-    asciiImage = ""
+    ascii_image = ""
 
-    for i in range(0, len(img), size):
-        for j in range(0, len(img[i]), size):
-            y = img[i][j]
-            asciiImage += colored(symbol * 2, (y[2], y[1], y[0]))
-        asciiImage += "\n"
+    for row in range(0, len(img), divider):
 
-    print(asciiImage)
+        for col in range(0, len(img[row]), divider):
 
+            pixel = img[row][col]
+            ascii_image += colored(symbol * 2, (pixel[2], pixel[1], pixel[0]))
+
+        ascii_image += "\n"
+
+    return ascii_image

@@ -2,15 +2,21 @@ import sys
 import asciiTools
 
 def main():
-    imageFile = sys.argv[1]
-    size = 1
-    symbol = '@'
+
+    image_path = sys.argv[1]
+
     if(len(sys.argv) > 2):
-        size = int(1 / float(sys.argv[2]))
+
+        global size
+        size = float(sys.argv[2])
+
     if(len(sys.argv) > 3):
+
+        global symbol
         symbol = sys.argv[3]
 
-    asciiTools.printAscii(imageFile, size, symbol)
+
+    print(asciiTools.build_ascii(image_path, size, symbol))
 
 if __name__ == "__main__":
     main()
